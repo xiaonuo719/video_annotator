@@ -49,6 +49,12 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test
+
       - name: Build APK (debug)
         run: flutter build apk --debug
 

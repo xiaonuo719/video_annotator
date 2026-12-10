@@ -10,8 +10,6 @@ class MainActivity : FlutterActivity() {
     private val volumeChannelName = "video_annotator/volume_buttons"
     private var volumeChannel: MethodChannel? = null
 
-    private lateinit var hidPlugin: BluetoothHIDPlugin
-
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
@@ -20,16 +18,6 @@ class MainActivity : FlutterActivity() {
             flutterEngine.dartExecutor.binaryMessenger,
             volumeChannelName,
         )
-
-        // BLE HID peripheral channel (Flutter → send HID events to iPhone)
-        hidPlugin = BluetoothHIDPlugin(applicationContext)
-        val hidChannel = MethodChannel(
-            flutterEngine.dartExecutor.binaryMessenger,
-            BluetoothHIDPlugin.CHANNEL,
-        )
-        hidPlugin.setChannel(hidChannel)
-        hidChannel.setMethodCallHandler(hidPlugin)
-        hidPlugin.isSupported() // Populates the BluetoothAdapter reference needed for later operations.
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {

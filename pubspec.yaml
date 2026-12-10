@@ -1,8 +1,8 @@
 name: video_annotator
-description: "视频标注工具 - 实时标记亮点/不足，输出 TXT 供 video-cutter 自动剪辑"
+description: "智驾视频标注工具 - 离线 SenseVoice 语音转写、10s 自动录音、多格式导出 (Markdown / DaVinci Resolve CSV / Zip)"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.11.4
@@ -21,6 +21,8 @@ dependencies:
   just_audio: ^0.9.40
   permission_handler: ^12.0.1
   shared_preferences: ^2.3.5
+  sherpa_onnx: ^2.0.4
+  archive: ^4.0.0
 
 dev_dependencies:
   flutter_test:
